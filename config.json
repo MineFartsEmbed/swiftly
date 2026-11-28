@@ -1,0 +1,12 @@
+{
+  "inUse" : "6.4.3",
+  "platform" : {
+    "namePretty" : "Ubuntu 24.04",
+    "name" : "ubuntu2404",
+    "nameFull" : "ubuntu24.04"
+  },
+  "installedToolchains" : [
+    "6.4.3"
+  ],
+  "version" : "1.2.0"
+}

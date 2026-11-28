@@ -1,0 +1,28 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Swift version 6.4.3 (swift-6.4.3-RELEASE)
+// swift-module-flags: -target x86_64-unknown-linux-gnu -disable-objc-interop -enable-library-evolution -module-link-name _TestingInterop -module-abi-name _TestingInterop -language-mode 6 -O -enable-experimental-feature AccessLevelOnImport -enable-experimental-feature Lifetimes -enable-upcoming-feature ExistentialAny -enable-upcoming-feature InternalImportsByDefault -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -module-name _TestingInterop -package-name org.swift.testing
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.3
+public import Swift
+public import _Concurrency
+public import _StringProcessing
+public import _SwiftConcurrencyShims
+@usableFromInline
+package typealias FallbackEventHandler = @Sendable @convention(c) (_ recordJSONSchemaVersionNumber: Swift::UnsafePointer<Swift::CChar>, _ recordJSONBaseAddress: Swift::UnsafeRawPointer, _ recordJSONByteCount: Swift::Int, _ reserved: Swift::UnsafeRawPointer?) -> Swift::Void
+#if compiler(>=5.3) && hasAttribute(c)
+@c
+@usableFromInline
+package func _swift_testing_getFallbackEventHandler() -> _TestingInterop::FallbackEventHandler?
+#else
+@_cdecl("_swift_testing_getFallbackEventHandler")
+@usableFromInline
+package func _swift_testing_getFallbackEventHandler() -> _TestingInterop::FallbackEventHandler?
+#endif
+#if compiler(>=5.3) && hasAttribute(c)
+@c
+@usableFromInline
+package func _swift_testing_installFallbackEventHandler(_ handler: _TestingInterop::FallbackEventHandler) -> Swift::CBool
+#else
+@_cdecl("_swift_testing_installFallbackEventHandler")
+@usableFromInline
+package func _swift_testing_installFallbackEventHandler(_ handler: _TestingInterop::FallbackEventHandler) -> Swift::CBool
+#endif

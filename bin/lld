@@ -1,0 +1,1 @@
+/home/administrator/Documents/GitHub/swiftly/bin/swiftly

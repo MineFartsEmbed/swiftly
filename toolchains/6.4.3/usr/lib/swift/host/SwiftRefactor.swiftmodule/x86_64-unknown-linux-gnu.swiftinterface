@@ -1,0 +1,135 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Swift version 5.10.1 (swift-5.10.1-RELEASE)
+// swift-module-flags: -target x86_64-unknown-linux-gnu -disable-objc-interop -enable-library-evolution -module-link-name SwiftRefactor -swift-version 5 -O -module-abi-name CompilerSwiftRefactor -module-name SwiftRefactor -package-name Toolchain
+import Swift
+import SwiftBasicFormat
+import SwiftParser
+import SwiftSyntax
+import SwiftSyntaxBuilder
+import _Concurrency
+import _SwiftConcurrencyShims
+public struct AddSeparatorsToIntegerLiteral : SwiftRefactor.SyntaxRefactoringProvider {
+  public static func refactor(syntax lit: SwiftSyntax.IntegerLiteralExprSyntax, in context: Swift.Void) throws -> SwiftSyntax.IntegerLiteralExprSyntax
+  public typealias Context = Swift.Void
+  public typealias Input = SwiftSyntax.IntegerLiteralExprSyntax
+  public typealias Output = SwiftSyntax.IntegerLiteralExprSyntax
+}
+public struct CallToTrailingClosures : SwiftRefactor.SyntaxRefactoringProvider {
+  public struct Context {
+    public let startAtArgument: Swift.Int
+    public init(startAtArgument: Swift.Int = 0)
+  }
+  public typealias Input = SwiftSyntax.Syntax
+  public typealias Output = SwiftSyntax.Syntax
+  public static func refactor(syntax: SwiftSyntax.Syntax, in context: SwiftRefactor.CallToTrailingClosures.Context = Context()) throws -> SwiftSyntax.Syntax
+  @available(*, deprecated, message: "Pass a Syntax argument instead of FunctionCallExprSyntax")
+  public static func refactor(syntax call: SwiftSyntax.FunctionCallExprSyntax, in context: SwiftRefactor.CallToTrailingClosures.Context = Context()) throws -> SwiftSyntax.FunctionCallExprSyntax
+}
+public struct ConvertComputedPropertyToStored : SwiftRefactor.SyntaxRefactoringProvider {
+  public static func refactor(syntax: SwiftSyntax.VariableDeclSyntax, in context: ()) throws -> SwiftSyntax.VariableDeclSyntax
+  public typealias Context = ()
+  public typealias Input = SwiftSyntax.VariableDeclSyntax
+  public typealias Output = SwiftSyntax.VariableDeclSyntax
+}
+public struct ConvertComputedPropertyToZeroParameterFunction : SwiftRefactor.SyntaxRefactoringProvider {
+  public static func refactor(syntax: SwiftSyntax.VariableDeclSyntax, in context: Swift.Void) throws -> SwiftSyntax.FunctionDeclSyntax
+  public typealias Context = Swift.Void
+  public typealias Input = SwiftSyntax.VariableDeclSyntax
+  public typealias Output = SwiftSyntax.FunctionDeclSyntax
+}
+public struct ConvertStoredPropertyToComputed : SwiftRefactor.SyntaxRefactoringProvider {
+  public struct Context {
+    public let type: SwiftSyntax.TypeSyntax?
+    public init(type: SwiftSyntax.TypeSyntax? = nil)
+  }
+  public static func refactor(syntax: SwiftSyntax.VariableDeclSyntax, in context: SwiftRefactor.ConvertStoredPropertyToComputed.Context) throws -> SwiftSyntax.VariableDeclSyntax
+  public typealias Input = SwiftSyntax.VariableDeclSyntax
+  public typealias Output = SwiftSyntax.VariableDeclSyntax
+}
+public struct ConvertZeroParameterFunctionToComputedProperty : SwiftRefactor.SyntaxRefactoringProvider {
+  public static func refactor(syntax: SwiftSyntax.FunctionDeclSyntax, in context: ()) throws -> SwiftSyntax.VariableDeclSyntax
+  public typealias Context = ()
+  public typealias Input = SwiftSyntax.FunctionDeclSyntax
+  public typealias Output = SwiftSyntax.VariableDeclSyntax
+}
+public struct ExpandEditorPlaceholder : SwiftRefactor.EditRefactoringProvider {
+  public struct Context {
+    public let indentationWidth: SwiftSyntax.Trivia?
+    public init(indentationWidth: SwiftSyntax.Trivia? = nil)
+  }
+  public static func textRefactor(syntax token: SwiftSyntax.TokenSyntax, in context: SwiftRefactor.ExpandEditorPlaceholder.Context = Context()) -> [SwiftSyntax.SourceEdit]
+  public typealias Input = SwiftSyntax.TokenSyntax
+}
+public struct ExpandEditorPlaceholdersToLiteralClosures : SwiftRefactor.SyntaxRefactoringProvider {
+  public struct Context {
+    public enum Format {
+      case trailing(indentationWidth: SwiftSyntax.Trivia?)
+      case custom(SwiftBasicFormat.BasicFormat, allowNestedPlaceholders: Swift.Bool)
+    }
+    public let format: SwiftRefactor.ExpandEditorPlaceholdersToLiteralClosures.Context.Format
+    public init(format: SwiftRefactor.ExpandEditorPlaceholdersToLiteralClosures.Context.Format)
+    public init(indentationWidth: SwiftSyntax.Trivia? = nil)
+  }
+  public typealias Input = SwiftSyntax.Syntax
+  public typealias Output = SwiftSyntax.Syntax
+  public static func refactor(syntax: SwiftSyntax.Syntax, in context: SwiftRefactor.ExpandEditorPlaceholdersToLiteralClosures.Context = Context()) throws -> SwiftSyntax.Syntax
+  @available(*, deprecated, message: "Pass a Syntax argument instead of FunctionCallExprSyntax")
+  public static func refactor(syntax call: SwiftSyntax.FunctionCallExprSyntax, in context: SwiftRefactor.ExpandEditorPlaceholdersToLiteralClosures.Context = Context()) -> SwiftSyntax.FunctionCallExprSyntax?
+}
+public struct FormatRawStringLiteral : SwiftRefactor.SyntaxRefactoringProvider {
+  public static func refactor(syntax lit: SwiftSyntax.StringLiteralExprSyntax, in context: Swift.Void) -> SwiftSyntax.StringLiteralExprSyntax
+  public typealias Context = Swift.Void
+  public typealias Input = SwiftSyntax.StringLiteralExprSyntax
+  public typealias Output = SwiftSyntax.StringLiteralExprSyntax
+}
+extension SwiftSyntax.IntegerLiteralExprSyntax {
+  public func split() -> (prefix: Swift.String, value: Swift.Substring)
+}
+public struct MigrateToNewIfLetSyntax : SwiftRefactor.SyntaxRefactoringProvider {
+  public static func refactor(syntax node: SwiftSyntax.IfExprSyntax, in context: ()) -> SwiftSyntax.IfExprSyntax
+  public typealias Context = ()
+  public typealias Input = SwiftSyntax.IfExprSyntax
+  public typealias Output = SwiftSyntax.IfExprSyntax
+}
+public struct OpaqueParameterToGeneric : SwiftRefactor.SyntaxRefactoringProvider {
+  public static func refactor(syntax decl: SwiftSyntax.DeclSyntax, in context: Swift.Void) throws -> SwiftSyntax.DeclSyntax
+  public typealias Context = Swift.Void
+  public typealias Input = SwiftSyntax.DeclSyntax
+  public typealias Output = SwiftSyntax.DeclSyntax
+}
+public struct RefactoringNotApplicableError : Swift.Error, Swift.CustomStringConvertible {
+  public var description: Swift.String
+  public init(_ reason: Swift.String)
+}
+public protocol EditRefactoringProvider {
+  associatedtype Input : SwiftSyntax.SyntaxProtocol
+  associatedtype Context = Swift.Void
+  static func textRefactor(syntax: Self.Input, in context: Self.Context) throws -> [SwiftSyntax.SourceEdit]
+}
+extension SwiftRefactor.EditRefactoringProvider where Self.Context == () {
+  public static func textRefactor(syntax: Self.Input) throws -> [SwiftSyntax.SourceEdit]
+}
+public protocol SyntaxRefactoringProvider : SwiftRefactor.EditRefactoringProvider {
+  associatedtype Input = SwiftSyntax.MissingSyntax
+  associatedtype Output : SwiftSyntax.SyntaxProtocol
+  associatedtype Context = Swift.Void
+  static func refactor(syntax: Self.Input, in context: Self.Context) throws -> Self.Output
+}
+extension SwiftRefactor.SyntaxRefactoringProvider where Self.Context == () {
+  public static func refactor(syntax: Self.Input) throws -> Self.Output
+}
+extension SwiftRefactor.SyntaxRefactoringProvider {
+  public static func textRefactor(syntax: Self.Input, in context: Self.Context) throws -> [SwiftSyntax.SourceEdit]
+}
+public struct RemoveRedundantParentheses : SwiftRefactor.SyntaxRefactoringProvider {
+  public static func refactor(syntax: SwiftSyntax.TupleExprSyntax, in context: Swift.Void) throws -> SwiftSyntax.ExprSyntax
+  public typealias Context = Swift.Void
+  public typealias Input = SwiftSyntax.TupleExprSyntax
+  public typealias Output = SwiftSyntax.ExprSyntax
+}
+public struct RemoveSeparatorsFromIntegerLiteral : SwiftRefactor.SyntaxRefactoringProvider {
+  public static func refactor(syntax lit: SwiftSyntax.IntegerLiteralExprSyntax, in context: Swift.Void) -> SwiftSyntax.IntegerLiteralExprSyntax
+  public typealias Context = Swift.Void
+  public typealias Input = SwiftSyntax.IntegerLiteralExprSyntax
+  public typealias Output = SwiftSyntax.IntegerLiteralExprSyntax
+}

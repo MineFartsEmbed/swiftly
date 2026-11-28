@@ -1,0 +1,336 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Swift version 5.10.1 (swift-5.10.1-RELEASE)
+// swift-module-flags: -target x86_64-unknown-linux-gnu -disable-objc-interop -enable-library-evolution -module-link-name SwiftRefactor -swift-version 5 -O -module-abi-name CompilerSwiftRefactor -module-name SwiftRefactor -package-name Toolchain
+import Swift
+import SwiftBasicFormat
+import SwiftParser
+@_spi(RawSyntax) @_spi(ExperimentalLanguageFeatures) import SwiftSyntax
+import SwiftSyntaxBuilder
+import _Concurrency
+import _SwiftConcurrencyShims
+public struct AddSeparatorsToIntegerLiteral : SwiftRefactor.SyntaxRefactoringProvider {
+  public static func refactor(syntax lit: SwiftSyntax.IntegerLiteralExprSyntax, in context: Swift.Void) throws -> SwiftSyntax.IntegerLiteralExprSyntax
+  public typealias Context = Swift.Void
+  public typealias Input = SwiftSyntax.IntegerLiteralExprSyntax
+  public typealias Output = SwiftSyntax.IntegerLiteralExprSyntax
+}
+@_spi(Testing) public protocol CallLikeSyntax : SwiftSyntax.SyntaxProtocol {
+  @_spi(Testing) var arguments: SwiftSyntax.LabeledExprListSyntax { get set }
+  @_spi(Testing) var leftParen: SwiftSyntax.TokenSyntax? { get set }
+  @_spi(Testing) var rightParen: SwiftSyntax.TokenSyntax? { get set }
+  @_spi(Testing) var trailingClosure: SwiftSyntax.ClosureExprSyntax? { get set }
+  @_spi(Testing) var additionalTrailingClosures: SwiftSyntax.MultipleTrailingClosureElementListSyntax { get set }
+}
+@_spi(Testing) extension SwiftSyntax.FunctionCallExprSyntax : SwiftRefactor.CallLikeSyntax {
+}
+@_spi(Testing) extension SwiftSyntax.MacroExpansionExprSyntax : SwiftRefactor.CallLikeSyntax {
+}
+@_spi(Testing) extension SwiftSyntax.MacroExpansionDeclSyntax : SwiftRefactor.CallLikeSyntax {
+}
+extension SwiftSyntax.SyntaxProtocol {
+  @_spi(Testing) public func asProtocol(_: (any SwiftRefactor.CallLikeSyntax).Type) -> (any SwiftRefactor.CallLikeSyntax)?
+}
+public struct CallToTrailingClosures : SwiftRefactor.SyntaxRefactoringProvider {
+  public struct Context {
+    public let startAtArgument: Swift.Int
+    public init(startAtArgument: Swift.Int = 0)
+  }
+  public typealias Input = SwiftSyntax.Syntax
+  public typealias Output = SwiftSyntax.Syntax
+  public static func refactor(syntax: SwiftSyntax.Syntax, in context: SwiftRefactor.CallToTrailingClosures.Context = Context()) throws -> SwiftSyntax.Syntax
+  @available(*, deprecated, message: "Pass a Syntax argument instead of FunctionCallExprSyntax")
+  public static func refactor(syntax call: SwiftSyntax.FunctionCallExprSyntax, in context: SwiftRefactor.CallToTrailingClosures.Context = Context()) throws -> SwiftSyntax.FunctionCallExprSyntax
+}
+public struct ConvertComputedPropertyToStored : SwiftRefactor.SyntaxRefactoringProvider {
+  public static func refactor(syntax: SwiftSyntax.VariableDeclSyntax, in context: ()) throws -> SwiftSyntax.VariableDeclSyntax
+  public typealias Context = ()
+  public typealias Input = SwiftSyntax.VariableDeclSyntax
+  public typealias Output = SwiftSyntax.VariableDeclSyntax
+}
+public struct ConvertComputedPropertyToZeroParameterFunction : SwiftRefactor.SyntaxRefactoringProvider {
+  public static func refactor(syntax: SwiftSyntax.VariableDeclSyntax, in context: Swift.Void) throws -> SwiftSyntax.FunctionDeclSyntax
+  public typealias Context = Swift.Void
+  public typealias Input = SwiftSyntax.VariableDeclSyntax
+  public typealias Output = SwiftSyntax.FunctionDeclSyntax
+}
+public struct ConvertStoredPropertyToComputed : SwiftRefactor.SyntaxRefactoringProvider {
+  public struct Context {
+    public let type: SwiftSyntax.TypeSyntax?
+    public init(type: SwiftSyntax.TypeSyntax? = nil)
+  }
+  public static func refactor(syntax: SwiftSyntax.VariableDeclSyntax, in context: SwiftRefactor.ConvertStoredPropertyToComputed.Context) throws -> SwiftSyntax.VariableDeclSyntax
+  public typealias Input = SwiftSyntax.VariableDeclSyntax
+  public typealias Output = SwiftSyntax.VariableDeclSyntax
+}
+public struct ConvertZeroParameterFunctionToComputedProperty : SwiftRefactor.SyntaxRefactoringProvider {
+  public static func refactor(syntax: SwiftSyntax.FunctionDeclSyntax, in context: ()) throws -> SwiftSyntax.VariableDeclSyntax
+  public typealias Context = ()
+  public typealias Input = SwiftSyntax.FunctionDeclSyntax
+  public typealias Output = SwiftSyntax.VariableDeclSyntax
+}
+public struct ExpandEditorPlaceholder : SwiftRefactor.EditRefactoringProvider {
+  public struct Context {
+    public let indentationWidth: SwiftSyntax.Trivia?
+    public init(indentationWidth: SwiftSyntax.Trivia? = nil)
+  }
+  public static func textRefactor(syntax token: SwiftSyntax.TokenSyntax, in context: SwiftRefactor.ExpandEditorPlaceholder.Context = Context()) -> [SwiftSyntax.SourceEdit]
+  public typealias Input = SwiftSyntax.TokenSyntax
+}
+public struct ExpandEditorPlaceholdersToLiteralClosures : SwiftRefactor.SyntaxRefactoringProvider {
+  public struct Context {
+    public enum Format {
+      case trailing(indentationWidth: SwiftSyntax.Trivia?)
+      case custom(SwiftBasicFormat.BasicFormat, allowNestedPlaceholders: Swift.Bool)
+    }
+    public let format: SwiftRefactor.ExpandEditorPlaceholdersToLiteralClosures.Context.Format
+    public init(format: SwiftRefactor.ExpandEditorPlaceholdersToLiteralClosures.Context.Format)
+    public init(indentationWidth: SwiftSyntax.Trivia? = nil)
+  }
+  public typealias Input = SwiftSyntax.Syntax
+  public typealias Output = SwiftSyntax.Syntax
+  public static func refactor(syntax: SwiftSyntax.Syntax, in context: SwiftRefactor.ExpandEditorPlaceholdersToLiteralClosures.Context = Context()) throws -> SwiftSyntax.Syntax
+  @available(*, deprecated, message: "Pass a Syntax argument instead of FunctionCallExprSyntax")
+  public static func refactor(syntax call: SwiftSyntax.FunctionCallExprSyntax, in context: SwiftRefactor.ExpandEditorPlaceholdersToLiteralClosures.Context = Context()) -> SwiftSyntax.FunctionCallExprSyntax?
+}
+@_spi(Testing) public func wrapInPlaceholder(_ str: Swift.String) -> Swift.String
+@_spi(Testing) public func wrapInTypePlaceholder(_ str: Swift.String, type: Swift.String) -> Swift.String
+public struct FormatRawStringLiteral : SwiftRefactor.SyntaxRefactoringProvider {
+  public static func refactor(syntax lit: SwiftSyntax.StringLiteralExprSyntax, in context: Swift.Void) -> SwiftSyntax.StringLiteralExprSyntax
+  public typealias Context = Swift.Void
+  public typealias Input = SwiftSyntax.StringLiteralExprSyntax
+  public typealias Output = SwiftSyntax.StringLiteralExprSyntax
+}
+extension SwiftSyntax.IntegerLiteralExprSyntax {
+  public func split() -> (prefix: Swift.String, value: Swift.Substring)
+}
+public struct MigrateToNewIfLetSyntax : SwiftRefactor.SyntaxRefactoringProvider {
+  public static func refactor(syntax node: SwiftSyntax.IfExprSyntax, in context: ()) -> SwiftSyntax.IfExprSyntax
+  public typealias Context = ()
+  public typealias Input = SwiftSyntax.IfExprSyntax
+  public typealias Output = SwiftSyntax.IfExprSyntax
+}
+public struct OpaqueParameterToGeneric : SwiftRefactor.SyntaxRefactoringProvider {
+  public static func refactor(syntax decl: SwiftSyntax.DeclSyntax, in context: Swift.Void) throws -> SwiftSyntax.DeclSyntax
+  public typealias Context = Swift.Void
+  public typealias Input = SwiftSyntax.DeclSyntax
+  public typealias Output = SwiftSyntax.DeclSyntax
+}
+public struct RefactoringNotApplicableError : Swift.Error, Swift.CustomStringConvertible {
+  public var description: Swift.String
+  public init(_ reason: Swift.String)
+}
+public protocol EditRefactoringProvider {
+  associatedtype Input : SwiftSyntax.SyntaxProtocol
+  associatedtype Context = Swift.Void
+  static func textRefactor(syntax: Self.Input, in context: Self.Context) throws -> [SwiftSyntax.SourceEdit]
+}
+extension SwiftRefactor.EditRefactoringProvider where Self.Context == () {
+  public static func textRefactor(syntax: Self.Input) throws -> [SwiftSyntax.SourceEdit]
+}
+public protocol SyntaxRefactoringProvider : SwiftRefactor.EditRefactoringProvider {
+  associatedtype Input = SwiftSyntax.MissingSyntax
+  associatedtype Output : SwiftSyntax.SyntaxProtocol
+  associatedtype Context = Swift.Void
+  static func refactor(syntax: Self.Input, in context: Self.Context) throws -> Self.Output
+}
+extension SwiftRefactor.SyntaxRefactoringProvider where Self.Context == () {
+  public static func refactor(syntax: Self.Input) throws -> Self.Output
+}
+extension SwiftRefactor.SyntaxRefactoringProvider {
+  public static func textRefactor(syntax: Self.Input, in context: Self.Context) throws -> [SwiftSyntax.SourceEdit]
+}
+public struct RemoveRedundantParentheses : SwiftRefactor.SyntaxRefactoringProvider {
+  public static func refactor(syntax: SwiftSyntax.TupleExprSyntax, in context: Swift.Void) throws -> SwiftSyntax.ExprSyntax
+  public typealias Context = Swift.Void
+  public typealias Input = SwiftSyntax.TupleExprSyntax
+  public typealias Output = SwiftSyntax.ExprSyntax
+}
+public struct RemoveSeparatorsFromIntegerLiteral : SwiftRefactor.SyntaxRefactoringProvider {
+  public static func refactor(syntax lit: SwiftSyntax.IntegerLiteralExprSyntax, in context: Swift.Void) -> SwiftSyntax.IntegerLiteralExprSyntax
+  public typealias Context = Swift.Void
+  public typealias Input = SwiftSyntax.IntegerLiteralExprSyntax
+  public typealias Output = SwiftSyntax.IntegerLiteralExprSyntax
+}
+@_spi(PackageRefactor) public struct AddPackageDependency : SwiftRefactor.EditRefactoringProvider {
+  @_spi(PackageRefactor) public struct Context {
+    @_spi(PackageRefactor) public var dependency: SwiftRefactor.PackageDependency
+    @_spi(PackageRefactor) public init(dependency: SwiftRefactor.PackageDependency)
+  }
+  @_spi(PackageRefactor) public static func textRefactor(syntax manifest: SwiftSyntax.SourceFileSyntax, in context: SwiftRefactor.AddPackageDependency.Context) throws -> [SwiftSyntax.SourceEdit]
+  @_spi(PackageRefactor) public typealias Input = SwiftSyntax.SourceFileSyntax
+}
+@_spi(PackageRefactor) public struct AddPackageTarget : SwiftRefactor.EditRefactoringProvider {
+  @_spi(PackageRefactor) public struct Context {
+    @_spi(PackageRefactor) public let target: SwiftRefactor.PackageTarget
+    @_spi(PackageRefactor) public var testHarness: SwiftRefactor.AddPackageTarget.TestHarness
+    @_spi(PackageRefactor) public init(target: SwiftRefactor.PackageTarget, testHarness: SwiftRefactor.AddPackageTarget.TestHarness = .default)
+  }
+  @_spi(PackageRefactor) public enum TestHarness : Swift.String, Swift.Codable, Swift.Sendable {
+    @_spi(PackageRefactor) case none
+    @_spi(PackageRefactor) case xctest
+    @_spi(PackageRefactor) case swiftTesting
+    @_spi(PackageRefactor) public static let `default`: SwiftRefactor.AddPackageTarget.TestHarness
+    @_spi(PackageRefactor) public init?(rawValue: Swift.String)
+    @_spi(PackageRefactor) public typealias RawValue = Swift.String
+    @_spi(PackageRefactor) public var rawValue: Swift.String {
+      @_spi(PackageRefactor) get
+    }
+  }
+  @_spi(PackageRefactor) public static func textRefactor(syntax manifest: SwiftSyntax.SourceFileSyntax, in context: SwiftRefactor.AddPackageTarget.Context) throws -> [SwiftSyntax.SourceEdit]
+  @_spi(PackageRefactor) public typealias Input = SwiftSyntax.SourceFileSyntax
+}
+@_spi(PackageRefactor) public struct AddPluginUsage : SwiftRefactor.EditRefactoringProvider {
+  @_spi(PackageRefactor) public struct Context {
+    @_spi(PackageRefactor) public let targetName: Swift.String
+    @_spi(PackageRefactor) public let pluginUsage: SwiftRefactor.PackageTarget.PluginUsage
+    @_spi(PackageRefactor) public init(targetName: Swift.String, pluginUsage: SwiftRefactor.PackageTarget.PluginUsage)
+  }
+  @_spi(PackageRefactor) public static func textRefactor(syntax manifest: SwiftSyntax.SourceFileSyntax, in context: SwiftRefactor.AddPluginUsage.Context) throws -> [SwiftSyntax.SourceEdit]
+  @_spi(PackageRefactor) public typealias Input = SwiftSyntax.SourceFileSyntax
+}
+@_spi(PackageRefactor) public struct AddProduct : SwiftRefactor.EditRefactoringProvider {
+  @_spi(PackageRefactor) public struct Context {
+    @_spi(PackageRefactor) public let product: SwiftRefactor.ProductDescription
+    @_spi(PackageRefactor) public init(product: SwiftRefactor.ProductDescription)
+  }
+  @_spi(PackageRefactor) public static func textRefactor(syntax manifest: SwiftSyntax.SourceFileSyntax, in context: SwiftRefactor.AddProduct.Context) throws -> [SwiftSyntax.SourceEdit]
+  @_spi(PackageRefactor) public typealias Input = SwiftSyntax.SourceFileSyntax
+}
+@_spi(PackageRefactor) public struct AddSwiftSetting : SwiftRefactor.EditRefactoringProvider {
+  @_spi(PackageRefactor) public struct Context {
+  }
+  @_spi(PackageRefactor) public static func upcomingFeature(to target: Swift.String, name: Swift.String, manifest: SwiftSyntax.SourceFileSyntax) throws -> [SwiftSyntax.SourceEdit]
+  @_spi(PackageRefactor) public static func experimentalFeature(to target: Swift.String, name: Swift.String, manifest: SwiftSyntax.SourceFileSyntax) throws -> [SwiftSyntax.SourceEdit]
+  @_spi(PackageRefactor) public static func languageMode(to target: Swift.String, mode rawMode: Swift.String, manifest: SwiftSyntax.SourceFileSyntax) throws -> [SwiftSyntax.SourceEdit]
+  @_spi(PackageRefactor) public static func strictMemorySafety(to target: Swift.String, manifest: SwiftSyntax.SourceFileSyntax) throws -> [SwiftSyntax.SourceEdit]
+  @_spi(PackageRefactor) public static func textRefactor(syntax manifest: SwiftSyntax.SourceFileSyntax, in context: SwiftRefactor.AddSwiftSetting.Context) throws -> [SwiftSyntax.SourceEdit]
+  @_spi(PackageRefactor) public typealias Input = SwiftSyntax.SourceFileSyntax
+}
+@_spi(PackageRefactor) public struct AddTargetDependency : SwiftRefactor.EditRefactoringProvider {
+  @_spi(PackageRefactor) public struct Context {
+    @_spi(PackageRefactor) public var dependency: SwiftRefactor.PackageTarget.Dependency
+    @_spi(PackageRefactor) public var targetName: Swift.String
+    @_spi(PackageRefactor) public init(dependency: SwiftRefactor.PackageTarget.Dependency, targetName: Swift.String)
+  }
+  @_spi(PackageRefactor) public static func textRefactor(syntax manifest: SwiftSyntax.SourceFileSyntax, in context: SwiftRefactor.AddTargetDependency.Context) throws -> [SwiftSyntax.SourceEdit]
+  @_spi(PackageRefactor) public typealias Input = SwiftSyntax.SourceFileSyntax
+}
+@_spi(PackageRefactor) public enum ManifestEditError : Swift.Error, Swift.Equatable {
+  @_spi(PackageRefactor) case cannotFindPackage
+  @_spi(PackageRefactor) case cannotFindTargets
+  @_spi(PackageRefactor) case cannotFindTarget(targetName: Swift.String)
+  @_spi(PackageRefactor) case cannotFindArrayLiteralArgument(argumentName: Swift.String)
+  @_spi(PackageRefactor) case cannotAddSettingsToPluginTarget
+  @_spi(PackageRefactor) case existingDependency(dependencyName: Swift.String)
+  @_spi(PackageRefactor) case malformedManifest(error: Swift.String)
+  @_spi(PackageRefactor) public static func == (a: SwiftRefactor.ManifestEditError, b: SwiftRefactor.ManifestEditError) -> Swift.Bool
+}
+@_spi(PackageRefactor) extension SwiftRefactor.ManifestEditError : Swift.CustomStringConvertible {
+  @_spi(PackageRefactor) public var description: Swift.String {
+    @_spi(PackageRefactor) get
+  }
+}
+@_spi(PackageRefactor) public enum PackageDependency : Swift.Sendable {
+  @_spi(PackageRefactor) case fileSystem(SwiftRefactor.PackageDependency.FileSystem)
+  @_spi(PackageRefactor) case sourceControl(SwiftRefactor.PackageDependency.SourceControl)
+  @_spi(PackageRefactor) case registry(SwiftRefactor.PackageDependency.Registry)
+  @_spi(PackageRefactor) public struct FileSystem : Swift.Sendable {
+    @_spi(PackageRefactor) public let path: Swift.String
+    @_spi(PackageRefactor) public init(path: Swift.String)
+  }
+  @_spi(PackageRefactor) public struct SourceControl : Swift.Sendable {
+    @_spi(PackageRefactor) public let location: Swift.String
+    @_spi(PackageRefactor) public let requirement: SwiftRefactor.PackageDependency.SourceControl.Requirement
+    @_spi(PackageRefactor) public init(location: Swift.String, requirement: SwiftRefactor.PackageDependency.SourceControl.Requirement)
+    @_spi(PackageRefactor) public enum Requirement : Swift.Sendable {
+      @_spi(PackageRefactor) case exact(Swift.String)
+      @_spi(PackageRefactor) case rangeFrom(Swift.String)
+      @_spi(PackageRefactor) case range(lowerBound: Swift.String, upperBound: Swift.String)
+      @_spi(PackageRefactor) case revision(Swift.String)
+      @_spi(PackageRefactor) case branch(Swift.String)
+    }
+  }
+  @_spi(PackageRefactor) public struct Registry : Swift.Sendable {
+    @_spi(PackageRefactor) public let identity: Swift.String
+    @_spi(PackageRefactor) public let requirement: SwiftRefactor.PackageDependency.Registry.Requirement
+    @_spi(PackageRefactor) public init(identity: Swift.String, requirement: SwiftRefactor.PackageDependency.Registry.Requirement)
+    @_spi(PackageRefactor) public enum Requirement : Swift.Sendable {
+      @_spi(PackageRefactor) case exact(Swift.String)
+      @_spi(PackageRefactor) case rangeFrom(Swift.String)
+      @_spi(PackageRefactor) case range(lowerBound: Swift.String, upperBound: Swift.String)
+    }
+  }
+}
+@_spi(PackageRefactor) public struct PackageTarget {
+  @_spi(PackageRefactor) public let name: Swift.String
+  @_spi(PackageRefactor) public var sanitizedName: Swift.String {
+    @_spi(PackageRefactor) get
+  }
+  @_spi(PackageRefactor) public let type: SwiftRefactor.PackageTarget.TargetKind
+  @_spi(PackageRefactor) public var dependencies: [SwiftRefactor.PackageTarget.Dependency] {
+    get
+  }
+  @_spi(PackageRefactor) public let path: Swift.String?
+  @_spi(PackageRefactor) public let url: Swift.String?
+  @_spi(PackageRefactor) public let checksum: Swift.String?
+  @_spi(PackageRefactor) public let pluginUsages: [SwiftRefactor.PackageTarget.PluginUsage]?
+  @_spi(PackageRefactor) public enum PluginUsage {
+    @_spi(PackageRefactor) case plugin(name: Swift.String, package: Swift.String?)
+  }
+  @_spi(PackageRefactor) public enum TargetKind : Swift.String {
+    @_spi(PackageRefactor) case binary
+    @_spi(PackageRefactor) case executable
+    @_spi(PackageRefactor) case library
+    @_spi(PackageRefactor) case macro
+    @_spi(PackageRefactor) case plugin
+    @_spi(PackageRefactor) case system
+    @_spi(PackageRefactor) case test
+    @_spi(PackageRefactor) public init?(rawValue: Swift.String)
+    @_spi(PackageRefactor) public typealias RawValue = Swift.String
+    @_spi(PackageRefactor) public var rawValue: Swift.String {
+      @_spi(PackageRefactor) get
+    }
+  }
+  @_spi(PackageRefactor) public enum Dependency : Swift.Sendable {
+    @_spi(PackageRefactor) case byName(name: Swift.String)
+    @_spi(PackageRefactor) case target(name: Swift.String)
+    @_spi(PackageRefactor) case product(name: Swift.String, package: Swift.String?)
+    @_spi(PackageRefactor) public var name: Swift.String {
+      @_spi(PackageRefactor) get
+    }
+  }
+  @_spi(PackageRefactor) public init(name: Swift.String, type: SwiftRefactor.PackageTarget.TargetKind = .library, dependencies: [SwiftRefactor.PackageTarget.Dependency] = [], path: Swift.String? = nil, url: Swift.String? = nil, checksum: Swift.String? = nil, pluginUsages: [SwiftRefactor.PackageTarget.PluginUsage]? = nil)
+}
+@_spi(PackageRefactor) public struct ProductDescription {
+  @_spi(PackageRefactor) public let name: Swift.String
+  @_spi(PackageRefactor) public let targets: [Swift.String]
+  @_spi(PackageRefactor) public let type: SwiftRefactor.ProductDescription.ProductType
+  @_spi(PackageRefactor) public enum ProductType {
+    @_spi(PackageRefactor) public enum LibraryType : Swift.String, Swift.Codable, Swift.Sendable {
+      @_spi(PackageRefactor) case `static`
+      @_spi(PackageRefactor) case dynamic
+      @_spi(PackageRefactor) case automatic
+      @_spi(PackageRefactor) public init?(rawValue: Swift.String)
+      @_spi(PackageRefactor) public typealias RawValue = Swift.String
+      @_spi(PackageRefactor) public var rawValue: Swift.String {
+        @_spi(PackageRefactor) get
+      }
+    }
+    @_spi(PackageRefactor) case library(SwiftRefactor.ProductDescription.ProductType.LibraryType)
+    @_spi(PackageRefactor) case executable
+    @_spi(PackageRefactor) case snippet
+    @_spi(PackageRefactor) case plugin
+    @_spi(PackageRefactor) case test
+    @_spi(PackageRefactor) case macro
+  }
+  @_spi(PackageRefactor) public init(name: Swift.String, type: SwiftRefactor.ProductDescription.ProductType, targets: [Swift.String])
+}
+@_spi(PackageRefactor) extension SwiftRefactor.AddPackageTarget.TestHarness : Swift.Equatable {}
+@_spi(PackageRefactor) extension SwiftRefactor.AddPackageTarget.TestHarness : Swift.Hashable {}
+@_spi(PackageRefactor) extension SwiftRefactor.AddPackageTarget.TestHarness : Swift.RawRepresentable {}
+@_spi(PackageRefactor) extension SwiftRefactor.PackageTarget.TargetKind : Swift.Equatable {}
+@_spi(PackageRefactor) extension SwiftRefactor.PackageTarget.TargetKind : Swift.Hashable {}
+@_spi(PackageRefactor) extension SwiftRefactor.PackageTarget.TargetKind : Swift.RawRepresentable {}
+@_spi(PackageRefactor) extension SwiftRefactor.ProductDescription.ProductType.LibraryType : Swift.Equatable {}
+@_spi(PackageRefactor) extension SwiftRefactor.ProductDescription.ProductType.LibraryType : Swift.Hashable {}
+@_spi(PackageRefactor) extension SwiftRefactor.ProductDescription.ProductType.LibraryType : Swift.RawRepresentable {}
