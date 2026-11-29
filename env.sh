@@ -1,6 +1,6 @@
-export SWIFTLY_HOME_DIR='/home/administrator/Documents/GitHub/swiftly'
-export SWIFTLY_BIN_DIR='/home/administrator/Documents/GitHub/swiftly/bin'
-export SWIFTLY_TOOLCHAINS_DIR='/home/administrator/Documents/GitHub/swiftly/toolchains'
+export SWIFTLY_HOME_DIR="$(cd "$(dirname "${BASH_SOURCE}")" && pwd)"
+export SWIFTLY_BIN_DIR="$SWIFTLY_HOME_DIR/bin"
+export SWIFTLY_TOOLCHAINS_DIR="$SWIFTLY_HOME_DIR/toolchains"
 
 # Remove SWIFTLY_BIN_DIR from PATH if present, then prepend it
 PATH="${PATH//:$SWIFTLY_BIN_DIR/}"
